@@ -230,9 +230,17 @@ namespace ViVu.Api.Controllers
                     return JsonOk(list, "Lấy toàn bộ đơn thuê xe thành công!");
                 }
             }
+            catch (SqlException ex) when (ex.Number == 207 &&
+                new[] { "DiaDiemDen", "GioDon", "SoKhach", "SoDienThoaiLienHe" }
+                    .Any(column => ex.Message.Contains(column)))
+            {
+                return JsonError(HttpStatusCode.InternalServerError,
+                    "Database chưa có đủ cột hành trình. Hãy chạy Database/QLThueXeDuLich.sql từ bản ViVu mới.");
+            }
             catch (Exception ex)
             {
-                return JsonError(HttpStatusCode.InternalServerError, "Lỗi lấy danh sách đơn thuê!", ex.Message);
+                Trace.TraceError(ex.ToString());
+                return JsonError(HttpStatusCode.InternalServerError, "Lỗi lấy danh sách đơn thuê!");
             }
         }
 

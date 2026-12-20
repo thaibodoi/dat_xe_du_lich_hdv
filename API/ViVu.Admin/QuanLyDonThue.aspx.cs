@@ -65,6 +65,7 @@ namespace ViVu.Admin
                 : "/api/donthue?trangThai=" + HttpUtility.UrlEncode(tt);
 
             var res = ThueXeApiClient.Get<List<DonThueDto>>(url, Token);
+            gvDonThue.Visible = res.Code == 200;
             if (res.Code != 200)
             {
                 gvDonThue.DataSource = null;

@@ -10,7 +10,7 @@ namespace ViVu.Api.Controllers
     {
         public ActionResult Index()
         {
-            ViewBag.Title = "Home Page";
+            ViewBag.Title = "ViVu API";
 
             return View();
         }
