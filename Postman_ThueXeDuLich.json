@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "ThueXeDuLich_SOA_API",
+    "description": "Bộ sưu tập Postman test toàn bộ API Hệ thống Thuê Xe Du Lịch (Đồ án Hướng Dịch Vụ)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:59948" },
+    { "key": "adminToken", "value": "" },
+    { "key": "khachToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Đăng nhập Admin (admin / 123456)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.Data && json.Data.Token) { pm.collectionVariables.set('adminToken', json.Data.Token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"TenDangNhap\": \"admin\",\n  \"MatKhau\": \"123456\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Đăng nhập Khách hàng (khach01 / 123456)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.Data && json.Data.Token) { pm.collectionVariables.set('khachToken', json.Data.Token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"TenDangNhap\": \"khach01\",\n  \"MatKhau\": \"123456\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Đăng ký Khách hàng mới",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"TenDangNhap\": \"khach_test\",\n  \"MatKhau\": \"123456\",\n  \"HoTen\": \"Lê Văn Test\",\n  \"SoDienThoai\": \"0909888777\",\n  \"Email\": \"test@gmail.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Loại Xe & Xe Du Lịch",
+      "item": [
+        {
+          "name": "Lấy danh sách loại xe",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/loaixe", "host": ["{{baseUrl}}"], "path": ["api", "loaixe"] }
+          }
+        },
+        {
+          "name": "Lấy danh sách tất cả xe",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/xe", "host": ["{{baseUrl}}"], "path": ["api", "xe"] }
+          }
+        },
+        {
+          "name": "Tìm kiếm xe trống theo ngày",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/xe/search?keyword=&maLoai=LX07&ngayNhan=2026-12-20&ngayTra=2026-12-22",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "xe", "search"],
+              "query": [
+                { "key": "keyword", "value": "" },
+                { "key": "maLoai", "value": "LX07" },
+                { "key": "ngayNhan", "value": "2026-12-20" },
+                { "key": "ngayTra", "value": "2026-12-22" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Thêm xe mới (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"MaXe\": \"XE009\",\n  \"TenXe\": \"Kia Carnival 2024\",\n  \"BienSo\": \"51K-888.99\",\n  \"MaLoai\": \"LX07\",\n  \"GiaThueNgay\": 1600000,\n  \"TrangThai\": \"SanSang\",\n  \"MoTa\": \"Ghế thương gia, cửa lùa điện\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/xe", "host": ["{{baseUrl}}"], "path": ["api", "xe"] }
+          }
+        },
+        {
+          "name": "[Error Case 401] Thêm xe không có Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"MaXe\": \"XE999\",\n  \"TenXe\": \"Test\",\n  \"BienSo\": \"51A-000.00\",\n  \"MaLoai\": \"LX04\",\n  \"GiaThueNgay\": 500000\n}" },
+            "url": { "raw": "{{baseUrl}}/api/xe", "host": ["{{baseUrl}}"], "path": ["api", "xe"] }
+          }
+        },
+        {
+          "name": "[Error Case 404] Xem chi tiết xe không tồn tại",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/xe/KHONGTONTAI", "host": ["{{baseUrl}}"], "path": ["api", "xe", "KHONGTONTAI"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Đơn Thuê Xe & Thống Kê",
+      "item": [
+        {
+          "name": "Khách đặt thuê xe",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{khachToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"MaXe\": \"XE001\",\n  \"NgayNhan\": \"2026-12-25\",\n  \"NgayTra\": \"2026-12-27\",\n  \"DiaDiemDon\": \"123 Nguyễn Văn Cừ, Q.5, TP.HCM\",\n  \"GhiChu\": \"Đi Vũng Tàu\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/donthue", "host": ["{{baseUrl}}"], "path": ["api", "donthue"] }
+          }
+        },
+        {
+          "name": "Khách xem đơn của tôi",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{khachToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/donthue/cuatoi", "host": ["{{baseUrl}}"], "path": ["api", "donthue", "cuatoi"] }
+          }
+        },
+        {
+          "name": "Admin xem tất cả đơn",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/donthue", "host": ["{{baseUrl}}"], "path": ["api", "donthue"] }
+          }
+        },
+        {
+          "name": "Admin duyệt đơn #1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"TrangThaiDon\": \"DaDuyet\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/donthue/1/trangthai", "host": ["{{baseUrl}}"], "path": ["api", "donthue", "1", "trangthai"] }
+          }
+        },
+        {
+          "name": "Admin xem thống kê tổng quan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/thongke/tongquan", "host": ["{{baseUrl}}"], "path": ["api", "thongke", "tongquan"] }
+          }
+        }
+      ]
+    }
+  ]
+}

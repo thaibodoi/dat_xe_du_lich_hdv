@@ -1,0 +1,124 @@
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\QLSV01API.dll.config
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\QLSV01API.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\QLSV01API.pdb
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\csc.exe
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\csc.exe.config
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\csc.rsp
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\csi.exe
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\csi.rsp
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.CSharp.Core.targets
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\Microsoft.VisualBasic.Core.targets
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\System.AppContext.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\System.Collections.Immutable.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\System.Diagnostics.StackTrace.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\System.IO.FileSystem.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\System.IO.FileSystem.Primitives.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\System.Reflection.Metadata.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\vbc.exe
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\vbc.exe.config
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\vbc.rsp
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\VBCSCompiler.exe
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\roslyn\VBCSCompiler.exe.config
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\Antlr3.Runtime.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\Newtonsoft.Json.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Net.Http.Formatting.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Helpers.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Http.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Http.WebHost.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Mvc.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Optimization.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Razor.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.WebPages.Deployment.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.WebPages.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.WebPages.Razor.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\WebGrease.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\Newtonsoft.Json.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Net.Http.Formatting.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Helpers.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Http.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Http.WebHost.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Mvc.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Optimization.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.Razor.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.WebPages.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.WebPages.Deployment.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\System.Web.WebPages.Razor.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\Antlr3.Runtime.pdb
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\obj\Debug\QLSV01API.csprojAssemblyReference.cache
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\obj\Debug\QLSV01API.csproj.CoreCompileInputs.cache
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\obj\Debug\QLSV01API.csproj.CopyComplete
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\obj\Debug\QLSV01API.dll
+C:\Users\RYBI\source\repos\QLSV01API\QLSV01API\obj\Debug\QLSV01API.pdb
+d:\do an huong dich vu\API\QLSV01API\bin\QLSV01API.dll
+d:\do an huong dich vu\API\QLSV01API\bin\QLSV01API.pdb
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\csc.exe
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\csc.exe.config
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\csc.rsp
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\csi.exe
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\csi.rsp
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.CSharp.Core.targets
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\Microsoft.VisualBasic.Core.targets
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\System.AppContext.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\System.Collections.Immutable.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\System.Diagnostics.StackTrace.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\System.IO.FileSystem.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\System.IO.FileSystem.Primitives.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\System.Reflection.Metadata.dll
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\vbc.exe
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\vbc.exe.config
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\vbc.rsp
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\VBCSCompiler.exe
+d:\do an huong dich vu\API\QLSV01API\bin\roslyn\VBCSCompiler.exe.config
+d:\do an huong dich vu\API\QLSV01API\bin\Antlr3.Runtime.dll
+d:\do an huong dich vu\API\QLSV01API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+d:\do an huong dich vu\API\QLSV01API\bin\Microsoft.Web.Infrastructure.dll
+d:\do an huong dich vu\API\QLSV01API\bin\Newtonsoft.Json.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Net.Http.Formatting.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Helpers.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Http.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Http.WebHost.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Mvc.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Optimization.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Razor.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.WebPages.Deployment.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.WebPages.dll
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.WebPages.Razor.dll
+d:\do an huong dich vu\API\QLSV01API\bin\WebGrease.dll
+d:\do an huong dich vu\API\QLSV01API\bin\Newtonsoft.Json.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Net.Http.Formatting.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Helpers.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Http.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Http.WebHost.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Mvc.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Optimization.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.Razor.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.WebPages.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.WebPages.Deployment.xml
+d:\do an huong dich vu\API\QLSV01API\bin\System.Web.WebPages.Razor.xml
+d:\do an huong dich vu\API\QLSV01API\bin\Antlr3.Runtime.pdb
+d:\do an huong dich vu\API\QLSV01API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+d:\do an huong dich vu\API\QLSV01API\obj\Debug\QLSV01API.dll
+d:\do an huong dich vu\API\QLSV01API\obj\Debug\QLSV01API.pdb
+D:\do an huong dich vu\API\QLSV01API\bin\QLSV01API.dll.config
+D:\do an huong dich vu\API\QLSV01API\obj\Debug\QLSV01API.csproj.AssemblyReference.cache
+D:\do an huong dich vu\API\QLSV01API\obj\Debug\QLSV01API.csproj.CoreCompileInputs.cache
+D:\do an huong dich vu\API\QLSV01API\obj\Debug\QLSV01API.csproj.Up2Date

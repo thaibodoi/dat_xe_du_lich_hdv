@@ -1,0 +1,12 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "*.aspx": "${capture}.aspx.cs, ${capture}.aspx.designer.cs",
+    "*.Master": "${capture}.Master.cs, ${capture}.Master.designer.cs",
+    "*.ascx": "${capture}.ascx.cs, ${capture}.ascx.designer.cs",
+    "Global.asax": "Global.asax.cs",
+    "Web.config": "Web.Debug.config, Web.Release.config",
+    "*.dbml": "${capture}.dbml.layout, ${capture}.designer.cs"
+  }
+}
