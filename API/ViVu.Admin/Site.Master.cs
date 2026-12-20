@@ -10,6 +10,7 @@ namespace ViVu.Admin
             string hoTen = Session["HoTen"] as string;
             bool isLoggedIn = !string.IsNullOrEmpty(Session["Token"] as string);
             lblAdminName.Text = isLoggedIn ? ("Xin chào, " + hoTen) : "";
+            AdminNavigation.Visible = isLoggedIn;
             lnkLogout.Visible = isLoggedIn;
             lnkLogin.Visible = !isLoggedIn;
         }

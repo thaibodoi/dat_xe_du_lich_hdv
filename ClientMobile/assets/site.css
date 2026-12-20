@@ -156,3 +156,60 @@ body { background: var(--paper); color: var(--ink); }
     border-radius: 8px;
 }
 .booking-price { color: var(--brand); font-size: 1.1rem; }
+
+.storefront { --paper: #f8f8f3; --ink: #142e28; }
+.storefront .site-header { background: #fff; border-bottom: 1px solid #e5eae4; }
+.storefront .site-header .navbar-brand, .store-nav-link { color: var(--ink); }
+.store-nav-link { padding: .55rem .7rem; text-decoration: none; font-size: .9rem; }
+.store-nav-link:hover { color: var(--brand); text-decoration: underline; }
+.storefront .site-header .btn-warning,
+.storefront .site-header .btn-outline-light {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #114637;
+    --bs-btn-hover-border-color: #114637;
+}
+.storefront .hero {
+    background-image: linear-gradient(90deg, rgba(10,35,31,.95), rgba(10,35,31,.74) 45%, rgba(10,35,31,.05)), url("road-hero.webp");
+}
+.hero-cta {
+    margin-top: 1.35rem;
+    background: var(--accent);
+    color: #142e28;
+    font-weight: 750;
+}
+.hero-cta:hover { background: #d5f5bb; color: #142e28; }
+.hero-cta span { margin-left: .55rem; }
+#find-vehicle { scroll-margin-top: 1rem; }
+.storefront .filter-panel { border-color: #e5eae4; box-shadow: 0 15px 40px #142e2814; }
+.storefront .car-img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 55%;
+}
+.storefront .vehicle-card .card-body { padding: 1.25rem; }
+.store-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    margin-top: 2.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid #dde7df;
+}
+.store-footer a { color: var(--brand); }
+.store-footer .store-footer-brand {
+    font-size: 1.5rem;
+    font-weight: 850;
+    letter-spacing: -.055em;
+    text-decoration: none;
+    margin-right: auto;
+}
+@media (max-width: 575.98px) {
+    .storefront .hero {
+        background-image: linear-gradient(90deg, rgba(10,35,31,.94), rgba(10,35,31,.62)), url("road-hero.webp");
+    }
+}

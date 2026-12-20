@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Thuê Xe Du Lịch - Mobile & Tablet</title>
+    <title>ViVu · Thuê xe du lịch</title>
     <link href="assets/bootstrap.min.css" rel="stylesheet" />
     <link href="assets/site.css" rel="stylesheet" />
     <meta name="theme-color" content="#12273c" />
 </head>
-<body class="with-bottom-nav">
+<body class="with-bottom-nav storefront">
     <!-- Thanh tiêu đề trên cùng -->
     <nav class="navbar site-header" aria-label="Điều hướng chính">
         <div class="container">
             <a class="navbar-brand fw-bold" href="index.html">ViVu<span class="brand-accent">.</span></a>
             <div class="d-flex align-items-center gap-2">
-                <span id="navUserInfo" class="text-white small d-none d-sm-inline"></span>
+                <span id="navUserInfo" class="small d-none d-md-inline"></span>
+                <a href="#find-vehicle" class="store-nav-link d-none d-lg-inline">Tìm xe</a>
+                <a href="#guideTitle" class="store-nav-link d-none d-lg-inline">Câu hỏi thường gặp</a>
                 <a href="don-cua-toi.html" class="btn btn-light btn-sm d-none d-lg-inline">Đơn của tôi</a>
                 <a id="btnAuthNav" href="login.html" class="btn btn-warning btn-sm fw-semibold">Đăng nhập</a>
             </div>
@@ -24,15 +26,15 @@
     <main>
     <section class="hero" aria-labelledby="heroTitle">
         <div class="container hero-content">
-            <p class="hero-label">THUÊ XE DU LỊCH</p>
-            <h1 id="heroTitle">Chọn xe cho<br /> chuyến đi của bạn.</h1>
-            <p class="hero-intro">Tìm xe còn trống theo lịch trình, xem giá theo ngày và gửi yêu cầu đặt xe.</p>
+            <h1 id="heroTitle">Thuê xe du lịch<br /> theo lịch của bạn.</h1>
+            <p class="hero-intro">Xe từ 4 đến 45 chỗ cho chuyến đi gia đình, công ty và đoàn khách. Xem giá theo ngày và chọn xe còn trống.</p>
+            <a class="btn hero-cta" href="#find-vehicle">Xem xe còn trống <span aria-hidden="true">↓</span></a>
         </div>
     </section>
     <div class="container browse">
 
         <!-- Bộ lọc tìm xe trống (tối ưu cả Mobile 1 cột lẫn Tablet nhiều cột) -->
-        <div class="card filter-panel mb-4">
+        <div id="find-vehicle" class="card filter-panel mb-4">
             <div class="card-body">
                 <h2 class="filter-title">Tìm xe còn trống</h2>
                 <form class="filter-grid" id="searchForm">
@@ -76,7 +78,7 @@
             <h2>Xe phù hợp</h2>
             <p id="carStatus" role="status"></p>
         </div>
-        <div id="carList" class="row g-3"></div>
+        <div id="carList" class="row g-3 g-lg-4"></div>
         <section class="booking-guide" aria-labelledby="guideTitle">
             <h2 id="guideTitle">Câu hỏi khi thuê xe</h2>
             <details>
@@ -92,9 +94,14 @@
                 <p>Bạn có thể tự hủy đơn đang chờ duyệt trong mục Đơn của tôi.</p>
             </details>
         </section>
-        <footer class="customer-footer">
-            <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#apiConfigModal">Cài đặt kết nối</button>
+        <footer class="store-footer">
+            <a class="store-footer-brand" href="index.html">ViVu<span class="brand-accent">.</span></a>
+            <a href="don-cua-toi.html">Theo dõi đơn thuê</a>
+            <a href="#guideTitle">Câu hỏi thường gặp</a>
         </footer>
+        <div class="customer-footer">
+            <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#apiConfigModal">Cài đặt kết nối</button>
+        </div>
     </div>
 
     </main>
@@ -283,7 +290,7 @@
                 (res.Data || []).forEach(l => {
                     const opt = document.createElement("option");
                     opt.value = l.MaLoai;
-                    opt.textContent = `${l.TenLoai} (${l.SoCho} chỗ)`;
+                    opt.textContent = l.TenLoai;
                     ddl.appendChild(opt);
                 });
             } catch (err) {
@@ -351,7 +358,7 @@
                         <img ${imgSrc ? `src="${escapeHtml(imgSrc)}"` : ""} class="card-img-top car-img" alt="${escapeHtml(xe.TenXe)}" loading="lazy" decoding="async" data-car-image />
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start mb-1">
-                                <span class="badge">${escapeHtml(xe.TenLoai)}${xe.SoCho ? " · " + Number(xe.SoCho) + " chỗ" : ""}</span>
+                                <span class="badge">${escapeHtml(xe.TenLoai)}</span>
                             </div>
                             <h5 class="card-title fw-bold mb-1">${escapeHtml(xe.TenXe)}</h5>
                             <p class="text-muted small mb-2">Biển số: <strong>${escapeHtml(xe.BienSo)}</strong></p>

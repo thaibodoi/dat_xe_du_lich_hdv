@@ -45,11 +45,13 @@
                     <a class="navbar-brand" runat="server" href="~/Default.aspx">ViVu · Quản trị</a>
                 </div>
                 <div class="navbar-collapse collapse">
+                    <asp:PlaceHolder ID="AdminNavigation" runat="server">
                     <ul class="nav navbar-nav">
                         <li><a runat="server" href="~/Default.aspx">Tổng quan</a></li>
                         <li><a runat="server" href="~/QuanLyXe.aspx">Quản lý xe</a></li>
                         <li><a runat="server" href="~/QuanLyDonThue.aspx">Quản lý đơn thuê</a></li>
                     </ul>
+                    </asp:PlaceHolder>
                     <ul class="nav navbar-nav navbar-right">
                         <li><asp:Label ID="lblAdminName" runat="server" CssClass="navbar-text" /></li>
                         <li><asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" Visible="false">Đăng xuất</asp:LinkButton></li>
@@ -63,7 +65,7 @@
             </asp:ContentPlaceHolder>
             <hr />
             <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - Đồ án Hướng Dịch Vụ (Thuê Xe Du Lịch)</p>
+                <p>&copy; <%: DateTime.Now.Year %> ViVu · Quản trị</p>
             </footer>
         </div>
     </form>
