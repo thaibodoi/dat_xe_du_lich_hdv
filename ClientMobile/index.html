@@ -159,9 +159,9 @@
                         <label for="bookGhiChu" class="form-label">Điểm dừng hoặc yêu cầu thêm (tuỳ chọn)</label>
                         <textarea id="bookGhiChu" maxlength="300" class="form-control" rows="2" placeholder="Ví dụ: Dừng ở Bảo Lộc, có nhiều hành lý"></textarea>
                     </div>
-                    <div class="p-2 bg-light rounded border d-flex justify-content-between align-items-center">
+                    <div class="booking-total">
                         <span>Tạm tính tổng tiền:</span>
-                        <strong id="bookTamTinh" class="text-danger fs-5">0 đ</strong>
+                        <strong id="bookTamTinh" class="booking-price">0 đ</strong>
                     </div>
                     <p class="form-text mb-0">Tổng tiền dựa trên số ngày thuê. Đơn cần được nhà xe duyệt.</p>
                     <div id="bookError" role="alert" class="text-danger small mt-2"></div>
@@ -185,7 +185,7 @@
                 <div class="modal-body">
                     <label for="txtApiUrl" class="form-label">Địa chỉ API</label>
                     <input id="txtApiUrl" type="url" inputmode="url" class="form-control" placeholder="http://192.168.1.x:59948" />
-                    <div class="form-text">Để trống để dùng địa chỉ máy đang phục vụ trang này, cổng 59948.</div>
+                    <div class="form-text">Để trống để dùng kết nối tự động của ViVu.</div>
                 </div>
                 <div class="modal-footer">
                     <button id="btnSaveApiUrl" type="button" class="btn btn-primary btn-sm">Lưu và tải lại</button>
@@ -195,6 +195,7 @@
     </div>
 
     <script src="assets/bootstrap.min.js"></script>
+    <script src="vivu-config.js"></script>
     <script src="js/api.js"></script>
     <script>
         let bookingModal;
@@ -204,6 +205,9 @@
             initDates();
             updateAuthUI();
             document.getElementById("txtApiUrl").value = getApiBaseUrl();
+            if (window.VIVU_USE_SAME_ORIGIN) {
+                document.querySelector(".customer-footer").hidden = true;
+            }
 
             document.getElementById("btnSaveApiUrl").addEventListener("click", () => {
                 const field = document.getElementById("txtApiUrl");
@@ -418,7 +422,7 @@
                 return;
             }
             const days = Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-            document.getElementById("bookTamTinh").textContent = `${formatMoney(days * gia)} (${days} ngày)`;
+            document.getElementById("bookTamTinh").textContent = `${formatMoney(days * gia)} · ${days} ngày`;
         }
 
         async function submitBooking() {

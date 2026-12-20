@@ -144,3 +144,15 @@ body { background: var(--paper); color: var(--ink); }
 }
 .trip-summary dt { color: var(--muted); font-weight: 600; }
 .trip-summary dd { margin-bottom: 0; }
+
+.booking-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    padding: .75rem;
+    background: var(--paper);
+    border-radius: 8px;
+}
+.booking-price { color: var(--brand); font-size: 1.1rem; }

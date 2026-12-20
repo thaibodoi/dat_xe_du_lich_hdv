@@ -77,8 +77,9 @@
     </div>
 
     <!-- Bảng danh sách xe -->
+    <div class="table-responsive">
     <asp:GridView ID="gvXe" runat="server" AutoGenerateColumns="False" CssClass="table table-bordered table-hover"
-        DataKeyNames="MaXe" OnRowCommand="gvXe_RowCommand">
+        DataKeyNames="MaXe" OnRowCommand="gvXe_RowCommand" EmptyDataText="Không có xe phù hợp với tìm kiếm.">
         <Columns>
             <asp:BoundField DataField="MaXe" HeaderText="Mã xe" />
             <asp:BoundField DataField="TenXe" HeaderText="Tên xe" />
@@ -88,7 +89,7 @@
             <asp:BoundField DataField="TrangThai" HeaderText="Trạng thái" />
             <asp:TemplateField HeaderText="Hình ảnh">
                 <ItemTemplate>
-                    <img src='<%# GetImageFullUrl(Eval("HinhAnh") as string) %>' style="width:90px;height:55px;object-fit:cover;"
+                    <img src='<%#: GetImageFullUrl(Eval("HinhAnh") as string) %>' class="vehicle-thumbnail" alt='<%#: Eval("TenXe") %>' loading="lazy"
                          onerror="this.style.display='none'" />
                 </ItemTemplate>
             </asp:TemplateField>
@@ -101,4 +102,5 @@
             </asp:TemplateField>
         </Columns>
     </asp:GridView>
+    </div>
 </asp:Content>

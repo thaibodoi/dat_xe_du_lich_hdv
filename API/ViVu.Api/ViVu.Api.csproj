@@ -183,6 +183,14 @@
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="favicon.ico" />
+    <Content Include="images\xe\vios.jpg" />
+    <Content Include="images\xe\city.jpg" />
+    <Content Include="images\xe\fortuner.jpg" />
+    <Content Include="images\xe\xpander.jpg" />
+    <Content Include="images\xe\transit.jpg" />
+    <Content Include="images\xe\solati.jpg" />
+    <Content Include="images\xe\thaco29.jpg" />
+    <Content Include="images\xe\universe.jpg" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\bootstrap.js" />

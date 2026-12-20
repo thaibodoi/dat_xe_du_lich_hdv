@@ -1,10 +1,10 @@
 [
   {
-    "Name": "New Profile",
+    "Name": "ViVu · API và quản trị",
     "Projects": [
       {
         "Path": "ViVu.Api\\ViVu.Api.csproj",
-        "Action": "Start"
+        "Action": "StartWithoutDebugging"
       },
       {
         "Path": "ViVu.Admin\\ViVu.Admin.csproj",

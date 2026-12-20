@@ -1,4 +1,5 @@
 function getApiBaseUrl() {
+    if (window.VIVU_USE_SAME_ORIGIN) return location.origin;
     return localStorage.getItem("API_BASE_URL") || location.protocol + "//" + location.hostname + ":59948";
 }
 
