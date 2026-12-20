@@ -4,38 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Đơn thuê của tôi - Thuê Xe Du Lịch</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <style>
-        body { background-color: #f4f6f9; padding-bottom: 76px; }
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030;
-            background: #fff; border-top: 1px solid #dee2e6;
-        }
-        .bottom-nav a { text-decoration: none; font-size: 13px; padding: 10px 0; display: block; color: #555; }
-        .bottom-nav a.active { color: #0d6efd; font-weight: 600; }
-        @media (min-width: 992px) {
-            body { padding-bottom: 20px; }
-            .bottom-nav { display: none; }
-        }
-    </style>
+    <link href="assets/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/site.css" rel="stylesheet" />
+    <meta name="theme-color" content="#12273c" />
 </head>
-<body>
-    <nav class="navbar navbar-dark bg-primary sticky-top shadow-sm">
+<body class="with-bottom-nav">
+    <nav class="navbar site-header">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">&larr; Thuê Xe Du Lịch</a>
-            <span class="text-white fw-semibold">Đơn thuê của tôi</span>
+            <a class="navbar-brand fw-bold" href="index.html">&larr; ViVu<span class="brand-accent">.</span></a>
+            <a class="header-link" href="index.html">Tìm xe</a>
         </div>
     </nav>
 
-    <div class="container my-3">
-        <div id="alertBox" class="alert d-none"></div>
-        <div id="orderList" class="row g-3"></div>
-    </div>
+    <main class="container order-page">
+        <div class="results-heading">
+            <h1>Đơn thuê của tôi</h1>
+            <button id="btnRefreshOrders" type="button" class="btn btn-outline-primary">Tải lại</button>
+        </div>
+        <div id="alertBox" role="status" class="alert d-none"></div>
+        <div id="orderList" class="row g-3" aria-busy="false"></div>
+    </main>
 
     <div class="bottom-nav shadow-sm">
         <div class="row text-center g-0">
             <div class="col-4"><a href="index.html">Danh sách xe</a></div>
-            <div class="col-4"><a href="don-cua-toi.html" class="active">Đơn của tôi</a></div>
+            <div class="col-4"><a href="don-cua-toi.html" class="active" aria-current="page">Đơn của tôi</a></div>
             <div class="col-4"><a href="login.html">Tài khoản</a></div>
         </div>
     </div>
@@ -48,6 +41,7 @@
                 window.location.href = "login.html";
                 return;
             }
+            document.getElementById("btnRefreshOrders").addEventListener("click", () => loadMyOrders());
             await loadMyOrders();
         });
 
@@ -58,52 +52,80 @@
             box.classList.remove("d-none");
         }
 
-        async function loadMyOrders() {
+        async function loadMyOrders(keepAlert = false) {
+            const container = document.getElementById("orderList");
+            const refresh = document.getElementById("btnRefreshOrders");
+            if (refresh.disabled) return;
+            if (!keepAlert) document.getElementById("alertBox").classList.add("d-none");
+            refresh.disabled = true;
+            container.textContent = "Đang tải đơn thuê…";
+            container.setAttribute("aria-busy", "true");
             try {
                 const res = await apiRequest("/api/donthue/cuatoi", "GET", null, true);
                 const list = res.Data || [];
-                const container = document.getElementById("orderList");
 
                 if (list.length === 0) {
-                    container.innerHTML = `<div class="col-12"><div class="alert alert-info">Bạn chưa có đơn đặt xe nào.</div></div>`;
+                    container.innerHTML = `<div class="col-12"><div class="empty-results">Bạn chưa có đơn đặt xe nào. <a href="index.html">Tìm xe</a></div></div>`;
                     return;
                 }
 
                 container.innerHTML = list.map(d => `
                     <div class="col-12 col-md-6">
-                        <div class="card shadow-sm border-0">
+                        <div class="card order-card">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <strong>Đơn #${d.MaDon} • ${d.TenXe}</strong>
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                    <strong>Đơn #${escapeHtml(d.MaDon)} • ${escapeHtml(d.TenXe)}</strong>
                                     ${renderOrderStatusBadge(d.TrangThaiDon)}
                                 </div>
-                                <div class="small text-muted mb-1">Biển số: <strong>${d.BienSo}</strong></div>
-                                <div class="small mb-1">Thời gian: <strong>${formatDateVN(d.NgayNhan)}</strong> &rarr; <strong>${formatDateVN(d.NgayTra)}</strong></div>
-                                <div class="small mb-1">Điểm đón: ${d.DiaDiemDon}</div>
-                                <div class="small text-secondary mb-2">Ghi chú: ${d.GhiChu || "Không có"}</div>
+                                <div class="small text-muted mb-1">Biển số: <strong>${escapeHtml(d.BienSo)}</strong></div>
+                                <div class="small mb-1">Thời gian: <strong>${escapeHtml(formatDateVN(d.NgayNhan))}</strong> &rarr; <strong>${escapeHtml(formatDateVN(d.NgayTra))}</strong></div>
+                                <dl class="trip-summary small">
+                                    <dt>Điểm đón</dt><dd>${escapeHtml(d.DiaDiemDon)}</dd>
+                                    ${d.DiaDiemDen ? `<dt>Điểm đến</dt><dd>${escapeHtml(d.DiaDiemDen)}</dd>` : ""}
+                                    ${d.GioDon ? `<dt>Giờ đón</dt><dd>${escapeHtml(String(d.GioDon).slice(0, 5))}</dd>` : ""}
+                                    ${d.SoKhach ? `<dt>Số khách</dt><dd>${escapeHtml(d.SoKhach)}</dd>` : ""}
+                                    ${d.SoDienThoaiLienHe ? `<dt>Liên hệ</dt><dd>${escapeHtml(d.SoDienThoaiLienHe)}</dd>` : ""}
+                                </dl>
+                                ${d.GhiChu ? `<div class="small text-secondary mb-2">Ghi chú: ${escapeHtml(d.GhiChu)}</div>` : ""}
+                                ${d.TrangThaiDon === "ChoDuyet" ? '<p class="small text-secondary mb-2">Nhà xe sẽ dùng số liên hệ của đơn để trao đổi về chuyến đi.</p>' : ""}
                                 <div class="d-flex justify-content-between align-items-center border-top pt-2">
                                     <span class="text-danger fw-bold fs-6">Tổng: ${formatMoney(d.TongTien)}</span>
                                     ${d.TrangThaiDon === "ChoDuyet"
-                                        ? `<button class="btn btn-outline-danger btn-sm" onclick="cancelOrder(${d.MaDon})">Hủy đơn</button>`
+                                        ? `<button class="btn btn-outline-danger btn-sm" data-cancel-order="${Number(d.MaDon)}">Hủy đơn</button>`
                                         : ""}
                                 </div>
                             </div>
                         </div>
                     </div>
                 `).join("");
+                container.querySelectorAll("[data-cancel-order]").forEach(button => {
+                    button.addEventListener("click", () => cancelOrder(Number(button.dataset.cancelOrder), button));
+                });
             } catch (err) {
+                container.textContent = "";
+                if (err.code === 401) {
+                    localStorage.removeItem("AUTH_USER");
+                    location.href = "login.html";
+                    return;
+                }
                 showAlert(err.message);
+            } finally {
+                container.setAttribute("aria-busy", "false");
+                refresh.disabled = false;
             }
         }
 
-        async function cancelOrder(maDon) {
+        async function cancelOrder(maDon, button) {
             if (!confirm("Bạn chắc chắn muốn hủy đơn #" + maDon + "?")) return;
+            button.disabled = true;
             try {
                 const res = await apiRequest(`/api/donthue/${maDon}/trangthai`, "PUT", { TrangThaiDon: "DaHuy" }, true);
                 showAlert(res.Message, "success");
-                await loadMyOrders();
+                await loadMyOrders(true);
             } catch (err) {
                 showAlert(err.message);
+            } finally {
+                button.disabled = false;
             }
         }
     </script>

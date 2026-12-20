@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ViVu.Api\\ViVu.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ViVu.Admin\\ViVu.Admin.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

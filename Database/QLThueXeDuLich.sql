@@ -75,6 +75,17 @@ BEGIN
 END
 GO
 
+-- Thong tin hanh trinh. Don cu van giu nguyen du lieu.
+IF COL_LENGTH(N'dbo.DonThueXe', N'DiaDiemDen') IS NULL
+    ALTER TABLE dbo.DonThueXe ADD DiaDiemDen NVARCHAR(250) NULL;
+IF COL_LENGTH(N'dbo.DonThueXe', N'GioDon') IS NULL
+    ALTER TABLE dbo.DonThueXe ADD GioDon TIME(0) NULL;
+IF COL_LENGTH(N'dbo.DonThueXe', N'SoKhach') IS NULL
+    ALTER TABLE dbo.DonThueXe ADD SoKhach INT NULL;
+IF COL_LENGTH(N'dbo.DonThueXe', N'SoDienThoaiLienHe') IS NULL
+    ALTER TABLE dbo.DonThueXe ADD SoDienThoaiLienHe NVARCHAR(20) NULL;
+GO
+
 -- =====================================================================
 -- DU LIEU MAU (Chi chen neu bang dang rong)
 -- =====================================================================

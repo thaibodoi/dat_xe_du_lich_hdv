@@ -1,6 +1,6 @@
 # LỘ TRÌNH & THIẾT KẾ ĐỒ ÁN: HỆ THỐNG THUÊ XE DU LỊCH (HƯỚNG DỊCH VỤ)
 
-> **Kiến trúc chuẩn hóa từ form:** `kientruc-api-qlsv.docx` & `API/QLSV01API.sln`  
+> **Kiến trúc chuẩn hóa từ form:** `kientruc-api-qlsv.docx` & `API/ViVu.sln`
 > **Hình thức làm:** Cá nhân (1 người) — ưu tiên **ít ngôn ngữ, code ngắn gọn, dễ hiểu từng dòng để bảo vệ**.
 
 ---
@@ -19,8 +19,8 @@ flowchart TD
 | Thành phần | Công nghệ sử dụng | Đối tượng dùng | Ghi chú |
 | :--- | :--- | :--- | :--- |
 | **Database** | SQL Server (`QLThueXeDuLich`) | Lưu trữ tập trung | Chỉ `ThueXeAPI` được phép kết nối |
-| **Tầng Service (`API`)** | **C# ASP.NET Web API 2** + LINQ to SQL | Trung tâm xử lý | Phát triển trên form `QLSV01API`, bật CORS |
-| **Nhánh `Desktop` (Laptop)** | **C# ASP.NET Web Forms** | Admin / Nhà xe | Phát triển trên form `APPQLSV`, gọi API bằng `HttpClient` |
+| **Tầng Service (`API`)** | **C# ASP.NET Web API 2** + LINQ to SQL | Trung tâm xử lý | Phát triển trên form `ViVu.Api`, bật CORS |
+| **Nhánh `Desktop` (Laptop)** | **C# ASP.NET Web Forms** | Admin / Nhà xe | Phát triển trên form `ViVu.Admin`, gọi API bằng `HttpClient` |
 | **Nhánh `Mobile` & `tab`** | **HTML5 + Bootstrap 5 + JavaScript (`fetch`)** | Khách hàng đặt xe | Mở trực tiếp trên điện thoại qua Wi-Fi LAN hoặc Chrome |
 
 ---
@@ -126,7 +126,7 @@ Khớp đúng nhãn `Messages: Code / detail` trong sơ đồ `kientruc-api-qlsv
   - Viết file script `Database/QLThueXeDuLich.sql` tạo 4 bảng: `LoaiXe`, `XeDuLich`, `TaiKhoan`, `DonThueXe` + chèn dữ liệu mẫu (5 loại xe, 8 xe du lịch, 1 tài khoản `admin`, 2 tài khoản khách hàng, 3 đơn thuê mẫu).
   - Đã chạy nạp thành công vào `localhost\SQLEXPRESS`.
 
-### GIAI ĐOẠN 2: Xây dựng lõi Backend `ThueXeAPI` (từ form `QLSV01API`)
+### GIAI ĐOẠN 2: Xây dựng lõi Backend `ThueXeAPI` (từ form `ViVu.Api`)
 - [x] **Bước 2.1 – Cấu hình kết nối & dọn dẹp lỗi mẫu:**
   - Cập nhật `Web.config` trỏ vào `QLThueXeDuLich` trên `localhost\SQLEXPRESS`.
   - Tạo `Models/ThueXeDataContext.cs` (LINQ to SQL AttributeMapping) ánh xạ 4 bảng mới từ `QLThueXeDuLich`.
@@ -147,10 +147,10 @@ Khớp đúng nhãn `Messages: Code / detail` trong sơ đồ `kientruc-api-qlsv
 
 ---
 
-### GIAI ĐOẠN 3: Xây dựng Web Admin trên Laptop (`APPQLSV` -> `WebQuanTriThueXe`)
+### GIAI ĐOẠN 3: Xây dựng Web Admin trên Laptop (`ViVu.Admin` -> `WebQuanTriThueXe`)
 - [x] **Bước 3.1 – Tách phụ thuộc & Chuẩn hóa gọi API:**
-  - Gỡ bỏ `ProjectReference` tới `QLSV01API` khỏi `APPQLSV.csproj` (và sửa `listsinhvien.aspx.cs` hết phụ thuộc).
-  - Đưa `ApiBaseUrl` (`http://localhost:59948`) vào `APPQLSV/Web.config`.
+  - Gỡ bỏ `ProjectReference` tới `ViVu.Api` khỏi `ViVu.Admin.csproj` (và sửa `listsinhvien.aspx.cs` hết phụ thuộc).
+  - Đưa `ApiBaseUrl` (`http://localhost:59948`) vào `ViVu.Admin/Web.config`.
   - Tạo `Models/ApiDtos.cs` và `Services/ThueXeApiClient.cs` dùng `HttpClient` + `Newtonsoft.Json` gắn `Authorization: Bearer` từ `Session["Token"]`.
 - [x] **Bước 3.2 – Xây dựng các trang Web Forms Admin (theo đúng kiểu code thầy dạy):**
   - `Login.aspx`: Đăng nhập tài khoản Admin (`admin` / `123456`), lưu Token vào `Session`.
@@ -182,7 +182,7 @@ Khớp đúng nhãn `Messages: Code / detail` trong sơ đồ `kientruc-api-qlsv
 ---
 
 ### GIAI ĐOẠN 5: Kiểm thử, Tài liệu & Chuẩn bị trả lời vấn đáp
-- [ ] **Bước 5.1 – Bật API Docs (`/Help`)** trên `QLSV01API` để show toàn bộ endpoint khi bảo vệ.
+- [ ] **Bước 5.1 – Bật API Docs (`/Help`)** trên `ViVu.Api` để show toàn bộ endpoint khi bảo vệ.
 - [x] **Bước 5.2 – Hoàn thiện file tài liệu kiến trúc & Sequence Diagram:**
   - Đã tạo sẵn file `BAO_CAO_KIEN_TRUC_SOA.md` gồm sơ đồ kiến trúc, Sequence Diagram luồng Đặt xe Mobile -> Admin duyệt, và kịch bản Demo 5 phút.
 - [ ] **Bước 5.3 – Chuẩn bị kịch bản Demo & Câu hỏi thầy hay hỏi:**

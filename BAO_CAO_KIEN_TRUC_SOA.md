@@ -58,5 +58,5 @@ sequenceDiagram
 3. **Demo đồng bộ đa thiết bị (3 phút):**
    - Mở `ClientMobile/login.html` bằng trình duyệt (bật F12 chế độ Mobile/iPad), đăng nhập `khach01` / `123456`.
    - Tìm xe trống theo ngày, đặt thuê 1 chiếc xe $\rightarrow$ kiểm tra mục **Đơn của tôi** thấy trạng thái **Chờ duyệt**.
-   - Chuyển sang **Web Admin (`APPQLSV`)** trên Laptop (`admin` / `123456`), vào **Quản lý Đơn thuê** $\rightarrow$ thấy ngay đơn vừa đặt $\rightarrow$ bấm **Duyệt**.
+   - Chuyển sang **Web Admin (`ViVu.Admin`)** trên Laptop (`admin` / `123456`), vào **Quản lý Đơn thuê** $\rightarrow$ thấy ngay đơn vừa đặt $\rightarrow$ bấm **Duyệt**.
    - Quay lại **Mobile** bấm F5 $\rightarrow$ trạng thái đơn tự động chuyển thành **Đã duyệt**.

@@ -2,88 +2,119 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Thuê Xe Du Lịch - Mobile & Tablet</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <style>
-        body { background-color: #f4f6f9; padding-bottom: 76px; }
-        .car-img { height: 190px; object-fit: cover; background: #e9ecef; }
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030;
-            background: #fff; border-top: 1px solid #dee2e6;
-        }
-        .bottom-nav a { text-decoration: none; font-size: 13px; padding: 10px 0; display: block; color: #555; }
-        .bottom-nav a.active { color: #0d6efd; font-weight: 600; }
-        @media (min-width: 992px) {
-            body { padding-bottom: 20px; }
-            .bottom-nav { display: none; }
-        }
-    </style>
+    <link href="assets/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/site.css" rel="stylesheet" />
+    <meta name="theme-color" content="#12273c" />
 </head>
-<body>
+<body class="with-bottom-nav">
     <!-- Thanh tiêu đề trên cùng -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+    <nav class="navbar site-header" aria-label="Điều hướng chính">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Thuê Xe Du Lịch</a>
+            <a class="navbar-brand fw-bold" href="index.html">ViVu<span class="brand-accent">.</span></a>
             <div class="d-flex align-items-center gap-2">
                 <span id="navUserInfo" class="text-white small d-none d-sm-inline"></span>
-                <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#apiConfigModal" title="Cấu hình IP API">API</button>
                 <a href="don-cua-toi.html" class="btn btn-light btn-sm d-none d-lg-inline">Đơn của tôi</a>
                 <a id="btnAuthNav" href="login.html" class="btn btn-warning btn-sm fw-semibold">Đăng nhập</a>
             </div>
         </div>
     </nav>
 
-    <div class="container my-3">
+    <main>
+    <section class="hero" aria-labelledby="heroTitle">
+        <div class="container hero-content">
+            <p class="hero-label">THUÊ XE DU LỊCH</p>
+            <h1 id="heroTitle">Chọn xe cho<br /> chuyến đi của bạn.</h1>
+            <p class="hero-intro">Tìm xe còn trống theo lịch trình, xem giá theo ngày và gửi yêu cầu đặt xe.</p>
+        </div>
+    </section>
+    <div class="container browse">
+
         <!-- Bộ lọc tìm xe trống (tối ưu cả Mobile 1 cột lẫn Tablet nhiều cột) -->
-        <div class="card shadow-sm border-0 mb-3">
+        <div class="card filter-panel mb-4">
             <div class="card-body">
-                <h6 class="fw-bold text-primary mb-3">Tìm xe du lịch còn trống</h6>
-                <div class="row g-2">
-                    <div class="col-12 col-md-4">
+                <h2 class="filter-title">Tìm xe còn trống</h2>
+                <form class="filter-grid" id="searchForm">
+                    <div class="filter-field">
+                        <label for="txtKeyword" class="form-label">Tìm theo tên hoặc biển số</label>
                         <input id="txtKeyword" type="text" class="form-control" placeholder="Tên xe hoặc biển số..." />
                     </div>
-                    <div class="col-12 col-md-2">
+                    <div class="filter-field">
+                        <label for="ddlLoaiXe" class="form-label">Loại xe</label>
                         <select id="ddlLoaiXe" class="form-select">
                             <option value="">Tất cả loại xe</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2">
-                        <input id="txtNgayNhan" type="date" class="form-control" title="Ngày nhận xe" />
+                    <div class="filter-field">
+                        <label for="txtNgayNhan" class="form-label">Ngày nhận xe</label>
+                        <input id="txtNgayNhan" type="date" class="form-control" required />
                     </div>
-                    <div class="col-6 col-md-2">
-                        <input id="txtNgayTra" type="date" class="form-control" title="Ngày trả xe" />
+                    <div class="filter-field">
+                        <label for="txtNgayTra" class="form-label">Ngày trả xe</label>
+                        <input id="txtNgayTra" type="date" class="form-control" required />
                     </div>
-                    <div class="col-12 col-md-2 d-grid">
-                        <button id="btnSearch" class="btn btn-primary fw-semibold">Tìm xe</button>
+                    <div class="filter-field">
+                        <label for="txtSoKhach" class="form-label">Số khách</label>
+                        <input id="txtSoKhach" type="number" class="form-control" min="1" step="1" inputmode="numeric" placeholder="Tuỳ chọn" />
                     </div>
-                </div>
+                    <div class="filter-field">
+                        <button id="btnSearch" type="submit" class="btn btn-primary fw-semibold">Tìm xe</button>
+                    </div>
+                </form>
             </div>
         </div>
 
         <!-- Thông báo trạng thái -->
         <div id="alertBox" class="alert d-none" role="alert"></div>
+        <div id="connectionHelp" class="d-none mb-3">
+            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#apiConfigModal">Kiểm tra địa chỉ API</button>
+        </div>
 
         <!-- Danh sách xe (Mobile: 1 cột | Tablet: 2 cột | Desktop: 3 cột) -->
+        <div class="results-heading">
+            <h2>Xe phù hợp</h2>
+            <p id="carStatus" role="status"></p>
+        </div>
         <div id="carList" class="row g-3"></div>
+        <section class="booking-guide" aria-labelledby="guideTitle">
+            <h2 id="guideTitle">Câu hỏi khi thuê xe</h2>
+            <details>
+                <summary>Khi nào chuyến đi được xác nhận?</summary>
+                <p>Sau khi gửi yêu cầu, mở <a href="don-cua-toi.html">Đơn của tôi</a>. Khi nhà xe duyệt đơn, trạng thái sẽ đổi sang “Đã duyệt”.</p>
+            </details>
+            <details>
+                <summary>Giá thuê được tính thế nào?</summary>
+                <p>Giá trên ViVu tính theo ngày thuê, bao gồm cả ngày nhận và ngày trả. Bạn có thể ghi các điểm dừng hoặc yêu cầu riêng để nhà xe trao đổi khi xác nhận.</p>
+            </details>
+            <details>
+                <summary>Tôi có thể hủy đơn không?</summary>
+                <p>Bạn có thể tự hủy đơn đang chờ duyệt trong mục Đơn của tôi.</p>
+            </details>
+        </section>
+        <footer class="customer-footer">
+            <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#apiConfigModal">Cài đặt kết nối</button>
+        </footer>
     </div>
 
+    </main>
+
     <!-- Thanh điều hướng dưới đáy cho Mobile / Tablet -->
-    <div class="bottom-nav shadow-sm">
+    <div class="bottom-nav">
         <div class="row text-center g-0">
-            <div class="col-4"><a href="index.html" class="active">Danh sách xe</a></div>
+            <div class="col-4"><a href="index.html" class="active" aria-current="page">Danh sách xe</a></div>
             <div class="col-4"><a href="don-cua-toi.html">Đơn của tôi</a></div>
             <div class="col-4"><a id="bottomAuthLink" href="login.html">Tài khoản</a></div>
         </div>
     </div>
 
     <!-- Modal Đặt thuê xe -->
-    <div class="modal fade" id="bookingModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingTitle">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title">Đặt thuê xe du lịch</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <h2 id="bookingTitle" class="modal-title fs-5">Chi tiết chuyến đi</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="bookMaXe" />
@@ -94,57 +125,76 @@
                     </div>
                     <div class="row g-2 mb-2">
                         <div class="col-6">
-                            <label class="form-label small fw-semibold">Ngày nhận xe</label>
+                            <label for="bookNgayNhan" class="form-label">Ngày nhận xe</label>
                             <input type="date" id="bookNgayNhan" class="form-control" />
                         </div>
                         <div class="col-6">
-                            <label class="form-label small fw-semibold">Ngày trả xe</label>
+                            <label for="bookNgayTra" class="form-label">Ngày trả xe</label>
                             <input type="date" id="bookNgayTra" class="form-control" />
                         </div>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold">Địa điểm đón khách</label>
-                        <input type="text" id="bookDiaDiem" class="form-control" placeholder="VD: 123 Nguyễn Văn Cừ, Q.5..." />
+                        <label for="bookDiaDiem" class="form-label">Điểm đón</label>
+                        <input type="text" id="bookDiaDiem" maxlength="250" class="form-control" placeholder="VD: 123 Nguyễn Văn Cừ, Q.5..." />
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold">Ghi chú hành trình</label>
-                        <textarea id="bookGhiChu" class="form-control" rows="2" placeholder="VD: Đi Đà Lạt, cần tài xế..."></textarea>
+                        <label for="bookDiemDen" class="form-label">Điểm đến</label>
+                        <input type="text" id="bookDiemDen" maxlength="250" class="form-control" placeholder="Ví dụ: Trung tâm Đà Lạt" />
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label for="bookGioDon" class="form-label">Giờ đón</label>
+                            <input type="time" id="bookGioDon" class="form-control" />
+                        </div>
+                        <div class="col-6">
+                            <label for="bookSoKhach" class="form-label">Số khách</label>
+                            <input type="number" id="bookSoKhach" min="1" step="1" inputmode="numeric" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label for="bookLienHe" class="form-label">Số điện thoại liên hệ</label>
+                        <input type="tel" id="bookLienHe" autocomplete="tel" maxlength="20" class="form-control" />
+                    </div>
+                    <div class="mb-2">
+                        <label for="bookGhiChu" class="form-label">Điểm dừng hoặc yêu cầu thêm (tuỳ chọn)</label>
+                        <textarea id="bookGhiChu" maxlength="300" class="form-control" rows="2" placeholder="Ví dụ: Dừng ở Bảo Lộc, có nhiều hành lý"></textarea>
                     </div>
                     <div class="p-2 bg-light rounded border d-flex justify-content-between align-items-center">
                         <span>Tạm tính tổng tiền:</span>
                         <strong id="bookTamTinh" class="text-danger fs-5">0 đ</strong>
                     </div>
-                    <div id="bookError" class="text-danger small mt-2"></div>
+                    <p class="form-text mb-0">Tổng tiền dựa trên số ngày thuê. Đơn cần được nhà xe duyệt.</p>
+                    <div id="bookError" role="alert" class="text-danger small mt-2"></div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" id="btnConfirmBook" class="btn btn-primary fw-semibold">Xác nhận đặt xe</button>
+                    <button type="button" id="btnConfirmBook" class="btn btn-primary fw-semibold">Gửi yêu cầu đặt xe</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Modal Cấu hình URL API (dùng khi mở trên điện thoại thật qua Wi-Fi LAN) -->
-    <div class="modal fade" id="apiConfigModal" tabindex="-1">
+    <div class="modal fade" id="apiConfigModal" tabindex="-1" aria-labelledby="apiConfigTitle">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title fw-bold">Cấu hình địa chỉ API Server</h6>
+                    <h2 id="apiConfigTitle" class="modal-title fs-5">Cài đặt kết nối</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <label class="form-label small">API Base URL (mặc định: http://localhost:59948)</label>
-                    <input id="txtApiUrl" type="text" class="form-control" placeholder="http://192.168.1.x:59948" />
-                    <div class="form-text">Nếu mở trên điện thoại thật, nhập IP Wi-Fi của Laptop.</div>
+                    <label for="txtApiUrl" class="form-label">Địa chỉ API</label>
+                    <input id="txtApiUrl" type="url" inputmode="url" class="form-control" placeholder="http://192.168.1.x:59948" />
+                    <div class="form-text">Để trống để dùng địa chỉ máy đang phục vụ trang này, cổng 59948.</div>
                 </div>
                 <div class="modal-footer">
-                    <button id="btnSaveApiUrl" type="button" class="btn btn-primary btn-sm">Lưu & Tải lại</button>
+                    <button id="btnSaveApiUrl" type="button" class="btn btn-primary btn-sm">Lưu và tải lại</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/bootstrap.min.js"></script>
     <script src="js/api.js"></script>
     <script>
         let bookingModal;
@@ -156,21 +206,41 @@
             document.getElementById("txtApiUrl").value = getApiBaseUrl();
 
             document.getElementById("btnSaveApiUrl").addEventListener("click", () => {
-                setApiBaseUrl(document.getElementById("txtApiUrl").value);
-                location.reload();
+                const field = document.getElementById("txtApiUrl");
+                try {
+                    setApiBaseUrl(field.value);
+                    location.reload();
+                } catch (error) {
+                    field.setCustomValidity("Nhập URL hợp lệ, ví dụ http://192.168.1.25:59948.");
+                    field.reportValidity();
+                }
             });
 
-            document.getElementById("btnSearch").addEventListener("click", loadCars);
+            document.getElementById("txtApiUrl").addEventListener("input", event => event.target.setCustomValidity(""));
+            document.getElementById("searchForm").addEventListener("submit", event => {
+                event.preventDefault();
+                loadCars();
+            });
             document.getElementById("bookNgayNhan").addEventListener("change", calcPreviewPrice);
             document.getElementById("bookNgayTra").addEventListener("change", calcPreviewPrice);
             document.getElementById("btnConfirmBook").addEventListener("click", submitBooking);
 
-            await loadLoaiXe();
-            await loadCars();
+            const pending = new URLSearchParams(location.search);
+            const pendingCar = getAuthUser() && pending.get("xe");
+            if (pendingCar) {
+                await loadLoaiXe();
+                ["txtKeyword", "ddlLoaiXe", "txtNgayNhan", "txtNgayTra", "txtSoKhach"].forEach(id => {
+                    if (pending.has(id)) document.getElementById(id).value = pending.get(id);
+                });
+                history.replaceState(null, "", location.pathname);
+                await loadCars(false, pendingCar);
+            } else {
+                await Promise.all([loadLoaiXe(), loadCars()]);
+            }
         });
 
         function initDates() {
-            const today = new Date().toISOString().split("T")[0];
+            const today = localDateValue(new Date());
             document.getElementById("txtNgayNhan").value = today;
             document.getElementById("txtNgayTra").value = today;
             document.getElementById("bookNgayNhan").value = today;
@@ -189,7 +259,9 @@
                 btnAuth.className = "btn btn-outline-light btn-sm";
                 btnAuth.href = "#";
                 btnAuth.onclick = (e) => { e.preventDefault(); logoutUser(); };
-                bottomAuth.textContent = user.TenDangNhap;
+                bottomAuth.textContent = "Đăng xuất";
+                bottomAuth.href = "#";
+                bottomAuth.onclick = (event) => { event.preventDefault(); logoutUser(); };
             }
         }
 
@@ -211,55 +283,82 @@
                     ddl.appendChild(opt);
                 });
             } catch (err) {
-                showAlert("Không kết nối được API (" + getApiBaseUrl() + "): " + err.message);
+                document.getElementById("ddlLoaiXe").options[0].text = "Chưa tải được loại xe";
             }
         }
 
-        async function loadCars() {
+        async function loadCars(keepAlert = false, pendingCar = null) {
+            const searchButton = document.getElementById("btnSearch");
+            if (searchButton.disabled) return;
             const kw = encodeURIComponent(document.getElementById("txtKeyword").value.trim());
             const maLoai = encodeURIComponent(document.getElementById("ddlLoaiXe").value);
             const ngayNhan = document.getElementById("txtNgayNhan").value;
             const ngayTra = document.getElementById("txtNgayTra").value;
+            const soKhach = document.getElementById("txtSoKhach").value;
 
-            const query = `/api/xe/search?keyword=${kw}&maLoai=${maLoai}&ngayNhan=${ngayNhan}&ngayTra=${ngayTra}`;
+            if (!ngayNhan || !ngayTra || ngayTra < ngayNhan) {
+                showAlert("Ngày trả xe phải từ ngày nhận xe trở đi.");
+                return;
+            }
+
+            const status = document.getElementById("carStatus");
+            const list = document.getElementById("carList");
+            list.textContent = "";
+            status.textContent = "Đang tìm xe…";
+            list.setAttribute("aria-busy", "true");
+            const connectionHelp = document.getElementById("connectionHelp");
+            connectionHelp.classList.add("d-none");
+            searchButton.disabled = true;
+            const query = `/api/xe/search?keyword=${kw}&maLoai=${maLoai}&ngayNhan=${ngayNhan}&ngayTra=${ngayTra}`
+                + (soKhach ? "&soKhach=" + encodeURIComponent(soKhach) : "");
             try {
-                document.getElementById("alertBox").classList.add("d-none");
+                if (!keepAlert) document.getElementById("alertBox").classList.add("d-none");
                 const res = await apiRequest(query);
-                renderCarList(res.Data || []);
+                const cars = res.Data || [];
+                renderCarList(cars);
+                status.textContent = cars.length + " xe";
+                if (pendingCar) {
+                    const car = cars.find(item => item.MaXe === pendingCar);
+                    if (car) openBookingModal(car);
+                    else showAlert("Xe đã chọn không còn phù hợp. Hãy chọn xe khác hoặc đổi ngày.", "warning");
+                }
             } catch (err) {
+                status.textContent = "";
                 showAlert(err.message);
+                if (err.code === "NETWORK") connectionHelp.classList.remove("d-none");
+            } finally {
+                list.setAttribute("aria-busy", "false");
+                searchButton.disabled = false;
             }
         }
 
         function renderCarList(cars) {
             const container = document.getElementById("carList");
             if (cars.length === 0) {
-                container.innerHTML = `<div class="col-12"><div class="alert alert-info">Không tìm thấy xe trống phù hợp trong khoảng ngày đã chọn.</div></div>`;
+                container.innerHTML = `<div class="col-12"><div class="empty-results">Chưa có xe phù hợp. Bạn có thể đổi ngày hoặc chọn loại xe khác.</div></div>`;
                 return;
             }
 
-            container.innerHTML = cars.map(xe => {
+            container.innerHTML = cars.map((xe, index) => {
                 const imgSrc = getCarImageUrl(xe.HinhAnh);
-                const fallback = getCarFallbackSvg(xe.TenXe);
                 return `
                 <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 shadow-sm border-0">
-                        <img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallback}'" class="card-img-top car-img" alt="${xe.TenXe}" />
+                    <div class="card h-100 vehicle-card">
+                        <img ${imgSrc ? `src="${escapeHtml(imgSrc)}"` : ""} class="card-img-top car-img" alt="${escapeHtml(xe.TenXe)}" loading="lazy" decoding="async" data-car-image />
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start mb-1">
-                                <span class="badge bg-primary-subtle text-primary">${xe.TenLoai}</span>
-                                <span class="badge bg-success">${xe.TrangThai}</span>
+                                <span class="badge">${escapeHtml(xe.TenLoai)}${xe.SoCho ? " · " + Number(xe.SoCho) + " chỗ" : ""}</span>
                             </div>
-                            <h5 class="card-title fw-bold mb-1">${xe.TenXe}</h5>
-                            <p class="text-muted small mb-2">Biển số: <strong>${xe.BienSo}</strong> • Mã: ${xe.MaXe}</p>
-                            <p class="small text-secondary flex-grow-1">${xe.MoTa || ""}</p>
+                            <h5 class="card-title fw-bold mb-1">${escapeHtml(xe.TenXe)}</h5>
+                            <p class="text-muted small mb-2">Biển số: <strong>${escapeHtml(xe.BienSo)}</strong></p>
+                            <p class="small text-secondary car-summary flex-grow-1">${escapeHtml(xe.MoTa)}</p>
                             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                 <div>
-                                    <span class="text-danger fw-bold fs-5">${formatMoney(xe.GiaThueNgay)}</span>
+                                    <span class="car-price">${formatMoney(xe.GiaThueNgay)}</span>
                                     <span class="text-muted small">/ngày</span>
                                 </div>
                                 <button class="btn btn-primary btn-sm fw-semibold"
-                                    onclick='openBookingModal(${JSON.stringify(xe)})'>
+                                    data-book-car="${index}">
                                     Đặt xe ngay
                                 </button>
                             </div>
@@ -267,13 +366,29 @@
                     </div>
                 </div>`;
             }).join("");
+            container.querySelectorAll("[data-book-car]").forEach(button => {
+                button.addEventListener("click", () => openBookingModal(cars[button.dataset.bookCar]));
+            });
+            container.querySelectorAll("[data-car-image]").forEach(image => {
+                const useFallback = () => {
+                    const placeholder = document.createElement("div");
+                    placeholder.className = "car-photo-placeholder";
+                    placeholder.textContent = "Chưa có ảnh xe";
+                    image.replaceWith(placeholder);
+                };
+                image.addEventListener("error", useFallback, { once: true });
+                if (!image.getAttribute("src") || (image.complete && !image.naturalWidth)) useFallback();
+            });
         }
 
         function openBookingModal(xe) {
             const user = getAuthUser();
             if (!user) {
-                alert("Vui lòng đăng nhập để đặt thuê xe!");
-                window.location.href = "login.html";
+                const pending = new URLSearchParams({ xe: xe.MaXe });
+                ["txtKeyword", "ddlLoaiXe", "txtNgayNhan", "txtNgayTra", "txtSoKhach"].forEach(id => {
+                    pending.set(id, document.getElementById(id).value);
+                });
+                location.href = "login.html?" + pending.toString();
                 return;
             }
 
@@ -283,6 +398,12 @@
             document.getElementById("bookMoTaXe").textContent = `${xe.TenLoai} • Giá: ${formatMoney(xe.GiaThueNgay)}/ngày`;
             document.getElementById("bookNgayNhan").value = document.getElementById("txtNgayNhan").value;
             document.getElementById("bookNgayTra").value = document.getElementById("txtNgayTra").value;
+            const passengers = document.getElementById("bookSoKhach");
+            passengers.value = document.getElementById("txtSoKhach").value || "1";
+            if (xe.SoCho > 0) passengers.max = xe.SoCho;
+            else passengers.removeAttribute("max");
+            const contact = document.getElementById("bookLienHe");
+            if (!contact.value) contact.value = user.SoDienThoai || "";
             document.getElementById("bookError").textContent = "";
             calcPreviewPrice();
             bookingModal.show();
@@ -306,19 +427,60 @@
                 NgayNhan: document.getElementById("bookNgayNhan").value,
                 NgayTra: document.getElementById("bookNgayTra").value,
                 DiaDiemDon: document.getElementById("bookDiaDiem").value.trim(),
+                DiaDiemDen: document.getElementById("bookDiemDen").value.trim(),
+                GioDon: document.getElementById("bookGioDon").value,
+                SoKhach: Number(document.getElementById("bookSoKhach").value),
+                SoDienThoaiLienHe: document.getElementById("bookLienHe").value.replace(/[\s.-]/g, ""),
                 GhiChu: document.getElementById("bookGhiChu").value.trim()
             };
 
             const errBox = document.getElementById("bookError");
             errBox.textContent = "";
 
+            if (!payload.DiaDiemDon || !payload.NgayNhan || !payload.NgayTra || payload.NgayTra < payload.NgayNhan || payload.NgayNhan < localDateValue(new Date())) {
+                errBox.textContent = "Nhập điểm đón và ngày thuê hợp lệ, từ hôm nay trở đi.";
+                return;
+            }
+            const passengerInput = document.getElementById("bookSoKhach");
+            if (!payload.DiaDiemDen || !payload.GioDon || !Number.isInteger(payload.SoKhach) || payload.SoKhach < 1
+                || !/^\+?[0-9]{9,15}$/.test(payload.SoDienThoaiLienHe)) {
+                errBox.textContent = "Nhập điểm đến, giờ đón, số khách và số điện thoại hợp lệ.";
+                return;
+            }
+            if (passengerInput.max && payload.SoKhach > Number(passengerInput.max)) {
+                errBox.textContent = "Xe này có tối đa " + passengerInput.max + " chỗ. Hãy chọn xe lớn hơn.";
+                return;
+            }
+            const button = document.getElementById("btnConfirmBook");
+            if (button.disabled) return;
+            button.disabled = true;
             try {
                 const res = await apiRequest("/api/donthue", "POST", payload, true);
                 bookingModal.hide();
-                showAlert(res.Message, "success");
-                await loadCars();
+                const booking = res.Data;
+                const confirmation = booking && booking.MaDon
+                    ? "Đã gửi đơn #" + booking.MaDon + " · " + formatMoney(booking.TongTien) + ". Nhà xe sẽ duyệt yêu cầu."
+                    : res.Message;
+                showAlert(confirmation, "success");
+                const link = document.createElement("a");
+                link.className = "alert-link ms-2";
+                link.href = "don-cua-toi.html";
+                link.textContent = "Xem đơn của tôi";
+                const alertBox = document.getElementById("alertBox");
+                alertBox.appendChild(link);
+                alertBox.scrollIntoView({ block: "center" });
+                ["bookDiaDiem", "bookDiemDen", "bookGioDon", "bookGhiChu"].forEach(id => {
+                    document.getElementById(id).value = "";
+                });
+                await loadCars(true);
             } catch (err) {
-                errBox.textContent = err.message + (err.detail ? " (" + err.detail + ")" : "");
+                if (err.code === "NETWORK") {
+                    errBox.textContent = "Chưa xác nhận được kết quả. Hãy kiểm tra Đơn của tôi trước khi gửi lại.";
+                } else {
+                    errBox.textContent = err.message;
+                }
+            } finally {
+                button.disabled = false;
             }
         }
     </script>

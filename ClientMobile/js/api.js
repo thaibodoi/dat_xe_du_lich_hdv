@@ -1,21 +1,35 @@
-// ============================================================
-// CẤU HÌNH ĐƯỜNG DẪN API TRUNG TÂM
-// Khi test trên điện thoại thật cùng Wi-Fi, đổi localhost thành IP LAN của Laptop
-// (ví dụ: "http://192.168.1.15:59948") hoặc bấm biểu tượng Cài đặt trên giao diện.
-// ============================================================
-const DEFAULT_API_URL = "http://localhost:59948";
-
 function getApiBaseUrl() {
-    const saved = localStorage.getItem("API_BASE_URL");
-    return (saved && saved.trim() !== "") ? saved.trim().replace(/\/+$/, "") : DEFAULT_API_URL;
+    return localStorage.getItem("API_BASE_URL") || location.protocol + "//" + location.hostname + ":59948";
 }
 
 function setApiBaseUrl(url) {
-    if (!url || !url.trim()) {
+    const input = url.trim();
+    if (!input) {
+        if (localStorage.getItem("API_BASE_URL")) localStorage.removeItem("AUTH_USER");
         localStorage.removeItem("API_BASE_URL");
-    } else {
-        localStorage.setItem("API_BASE_URL", url.trim().replace(/\/+$/, ""));
+        return;
     }
+    const address = new URL(input);
+    if (!["http:", "https:"].includes(address.protocol) || address.username || address.password
+        || address.search || address.hash) {
+        throw new Error("Nhập địa chỉ API bắt đầu bằng http:// hoặc https://.");
+    }
+    if (getApiBaseUrl() !== address.href.replace(/\/+$/, "")) {
+        localStorage.removeItem("AUTH_USER");
+    }
+    localStorage.setItem("API_BASE_URL", address.href.replace(/\/+$/, ""));
+}
+
+function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+}
+
+function localDateValue(date) {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return date.getFullYear() + "-" + month + "-" + day;
 }
 
 function getAuthUser() {
@@ -39,7 +53,7 @@ function logoutUser() {
 // Hàm gọi REST API dùng chung cho toàn bộ Mobile/Tablet Client
 async function apiRequest(endpoint, method = "GET", body = null, requireAuth = false) {
     const url = getApiBaseUrl() + endpoint;
-    const headers = { "Content-Type": "application/json" };
+    const headers = { Accept: "application/json" };
 
     const user = getAuthUser();
     if (requireAuth || (user && user.Token)) {
@@ -50,11 +64,25 @@ async function apiRequest(endpoint, method = "GET", body = null, requireAuth = f
 
     const options = { method, headers };
     if (body !== null) {
+        headers["Content-Type"] = "application/json";
         options.body = JSON.stringify(body);
     }
 
-    const response = await fetch(url, options);
-    const json = await response.json();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    options.signal = controller.signal;
+    let response, json;
+    try {
+        response = await fetch(url, options);
+        json = await response.json();
+    } catch (error) {
+        if (response) throw new Error("Máy chủ trả về dữ liệu không hợp lệ (HTTP " + response.status + ").");
+        const connectionError = new Error("Không kết nối được máy chủ. Kiểm tra Wi-Fi và địa chỉ API rồi thử lại.");
+        connectionError.code = "NETWORK";
+        throw connectionError;
+    } finally {
+        clearTimeout(timeout);
+    }
 
     if (!response.ok || (json.Code && json.Code >= 400)) {
         const err = new Error(json.Message || "Có lỗi xảy ra khi gọi API!");
@@ -83,11 +111,6 @@ function getCarImageUrl(path) {
     return getApiBaseUrl() + (path.startsWith("/") ? path : "/" + path);
 }
 
-function getCarFallbackSvg(tenXe) {
-    const text = encodeURIComponent(tenXe || "Xe du lich");
-    return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%25' height='100%25' fill='%23e9ecef'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23495057' font-family='Arial' font-size='22'>${text}</text></svg>`;
-}
-
 function renderOrderStatusBadge(status) {
     const map = {
         "ChoDuyet": { text: "Chờ duyệt", cls: "bg-warning text-dark" },
@@ -97,5 +120,5 @@ function renderOrderStatusBadge(status) {
         "DaHuy": { text: "Đã hủy", cls: "bg-secondary" }
     };
     const item = map[status] || { text: status, cls: "bg-dark" };
-    return `<span class="badge ${item.cls}">${item.text}</span>`;
+    return `<span class="badge ${item.cls}">${escapeHtml(item.text)}</span>`;
 }
